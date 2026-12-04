@@ -62,7 +62,6 @@ export const AuthView: React.FC = () => {
 
   // Register form state
   const [companyName, setCompanyName] = useState('');
-  const [companyDocument, setCompanyDocument] = useState('');
   const [companyPhone, setCompanyPhone] = useState('');
   const [companyWhatsapp, setCompanyWhatsapp] = useState('');
   const [companyAddress, setCompanyAddress] = useState('');
@@ -107,7 +106,6 @@ export const AuthView: React.FC = () => {
     try {
       const res = await register({
         companyName,
-        companyDocument,
         companyPhone,
         companyWhatsapp,
         companyAddress,
@@ -841,19 +839,6 @@ export const AuthView: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="reg-company-doc" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
-                        CNPJ ou CPF
-                      </label>
-                      <input
-                        id="reg-company-doc"
-                        type="text"
-                        value={companyDocument}
-                        onChange={(e) => setCompanyDocument(e.target.value)}
-                        placeholder="Documento fiscal da empresa"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
-                      />
-                    </div>
                     <div>
                       <label htmlFor="reg-company-phone" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
                         Telefone de Contato
