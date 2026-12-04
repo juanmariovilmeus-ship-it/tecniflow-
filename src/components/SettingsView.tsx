@@ -17,7 +17,6 @@ export const SettingsView: React.FC = () => {
   const { company, updateCompany, updateCompanyLogo } = useAuth();
 
   const [name, setName] = useState('');
-  const [document, setDocument] = useState('');
   const [phone, setPhone] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
@@ -38,7 +37,6 @@ export const SettingsView: React.FC = () => {
   useEffect(() => {
     if (company) {
       setName(company.name || '');
-      setDocument(company.document || '');
       setPhone(company.phone || '');
       setWhatsapp(company.whatsapp || '');
       setEmail(company.email || '');
@@ -46,7 +44,7 @@ export const SettingsView: React.FC = () => {
       setWarrantyTerms(company.warranty_terms || '');
       setReceiptNotes(company.receipt_notes || '');
     }
-  }, [company?.id, company?.name, company?.document, company?.phone, company?.whatsapp, company?.email, company?.address, company?.warranty_terms, company?.receipt_notes]);
+  }, [company?.id, company?.name, company?.phone, company?.whatsapp, company?.email, company?.address, company?.warranty_terms, company?.receipt_notes]);
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -167,7 +165,7 @@ export const SettingsView: React.FC = () => {
       return;
     }
 
-    const contactError = contactValidationError(phone, whatsapp, document, false);
+    const contactError = contactValidationError(phone, whatsapp, '', false);
     if (contactError) {
       setErrorMsg(contactError);
       return;
@@ -177,7 +175,7 @@ export const SettingsView: React.FC = () => {
       setSubmitting(true);
       await updateCompany({
         name: name.trim(),
-        document: document.trim(),
+        document: company?.document ?? '',
         phone: phone.trim(),
         whatsapp: whatsapp.trim(),
         email: email.trim(),
@@ -342,19 +340,6 @@ export const SettingsView: React.FC = () => {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nome da assistência técnica"
                 className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:ring-1 focus:ring-teal-500"
-              />
-            </div>
-            <div>
-              <label htmlFor="settings-company-document" className="block text-xs font-semibold text-slate-700 mb-1">
-                CNPJ ou CPF
-              </label>
-              <input
-                id="settings-company-document"
-                type="text"
-                value={document}
-                onChange={(e) => setDocument(e.target.value)}
-                placeholder="Documento fiscal para impressão"
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:ring-1 focus:ring-teal-500 font-mono"
               />
             </div>
           </div>
